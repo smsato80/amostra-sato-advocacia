@@ -194,6 +194,43 @@ html.fx-all [data-fx]{opacity:1!important;transform:none!important}
   .hero-kanji,.intl-kanji{transform:none!important}
 }
 
+/* ---------- pacote de impacto (04/12/2026) ---------- */
+.hero-bg{position:absolute;inset:0;background:radial-gradient(900px 480px at 82% -10%,rgba(200,162,78,.13),transparent 60%),radial-gradient(700px 500px at 12% 110%,rgba(20,35,63,.55),transparent 65%);pointer-events:none;will-change:transform;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.13) translate(-1.5%,1.5%)}}
+.hero-sweep{position:absolute;top:-25%;bottom:-25%;left:0;width:32%;background:linear-gradient(100deg,transparent,rgba(230,205,133,.13) 42%,rgba(230,205,133,.30) 50%,rgba(230,205,133,.13) 58%,transparent);transform:translateX(-240%) skewX(-8deg);pointer-events:none;z-index:1}
+.hero.sweep-go .hero-sweep{animation:sweepBeam 1.7s .15s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes sweepBeam{to{transform:translateX(580%) skewX(-8deg)}}
+html.fx2 [data-fx][data-split]{opacity:1;transform:none}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .03em .12em;margin:0 -.03em -.12em}
+.ww{display:inline-block;transform:translateY(112%);transition:transform .9s cubic-bezier(.22,.61,.21,1);transition-delay:calc(var(--i,0)*55ms);will-change:transform}
+.split-in .ww{transform:none}
+html.fx2-all .ww{transform:none!important}
+.marquee{background:linear-gradient(90deg,var(--indigo-2),var(--indigo) 55%,var(--indigo-2));border-bottom:1px solid rgba(200,162,78,.25);overflow:hidden;padding:20px 0}
+.mq-track{display:flex;width:max-content;animation:mqMove 30s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-group{display:flex;align-items:center;flex-shrink:0}
+.mq-item{font-family:var(--serif);font-size:1.22rem;letter-spacing:.12em;color:var(--gold-2);white-space:nowrap;padding:0 30px}
+.mq-dia{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;opacity:.85}
+@keyframes mqMove{to{transform:translateX(-50%)}}
+html.fx2 [data-wipe]{clip-path:inset(0 100% 0 0)}
+html.fx2 [data-wipe].wipe-in{clip-path:inset(0 0 0 0);transition:clip-path 1.15s cubic-bezier(.22,.61,.21,1)}
+html.fx2-all [data-wipe]{clip-path:inset(0 0 0 0)!important}
+.tilt{position:relative;transform-style:preserve-3d}
+.tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(230,205,133,.17),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none;border-radius:inherit}
+.tilt:hover::after{opacity:1}
+html.fx [data-fx].tilt-on{transition:opacity .95s ease,transform .18s ease-out}
+#rdprog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2));transform:scaleX(0);transform-origin:0 50%;z-index:1300;pointer-events:none}
+.btn-gold{animation:goldPulse 2.8s ease-in-out infinite}
+.btn-gold::after{content:"";position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-240%) skewX(-18deg);animation:goldShine 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes goldPulse{0%,100%{box-shadow:0 8px 22px rgba(200,162,78,.16)}50%{box-shadow:0 0 0 7px rgba(200,162,78,.13),0 14px 32px rgba(200,162,78,.42)}}
+@keyframes goldShine{0%{transform:translateX(-240%) skewX(-18deg)}22%{transform:translateX(330%) skewX(-18deg)}100%{transform:translateX(330%) skewX(-18deg)}}
+@media (prefers-reduced-motion: reduce){
+  .hero-bg,.btn-gold,.btn-gold::after,.mq-track{animation:none}
+  .ww{transform:none;transition:none}
+  html.fx2 [data-wipe]{clip-path:none}
+  .hero-sweep{display:none}
+}
+
 /* ---------- responsivo ---------- */
 @media (max-width:900px){
   nav{display:none}
@@ -259,6 +296,8 @@ html.fx-all [data-fx]{opacity:1!important;transform:none!important}
 </header>
 
 <section class="hero" id="inicio">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-sweep" aria-hidden="true"></div>
   <div class="hero-kanji" data-plx="0.12">国際</div>
   <div class="hero-glow"></div>
   <div class="wrap hero-in">
@@ -286,6 +325,13 @@ html.fx-all [data-fx]{opacity:1!important;transform:none!important}
     <div class="num" data-fx style="transition-delay:.1s"><div class="v"><span data-count="7">7</span></div><div class="l">Áreas de atuação</div></div>
     <div class="num" data-fx style="transition-delay:.2s"><div class="v"><span data-count="3">3</span></div><div class="l">Escritórios e correspondente</div></div>
     <div class="num" data-fx style="transition-delay:.3s"><div class="v"><span data-count="4">4</span></div><div class="l">Países com correspondentes</div></div>
+  </div>
+</div>
+
+<div class="marquee" aria-label="Áreas de atuação">
+  <div class="mq-track">
+    <div class="mq-group"><span class="mq-item">Família e Sucessões</span><span class="mq-dia"></span><span class="mq-item">Questões Internacionais</span><span class="mq-dia"></span><span class="mq-item">Previdenciário</span><span class="mq-dia"></span><span class="mq-item">Direito Civil e Relações Privadas</span><span class="mq-dia"></span><span class="mq-item">Imobiliário</span><span class="mq-dia"></span><span class="mq-item">Direito Penal</span><span class="mq-dia"></span><span class="mq-item">Arbitragem</span><span class="mq-dia"></span></div>
+    <div class="mq-group" aria-hidden="true"><span class="mq-item">Família e Sucessões</span><span class="mq-dia"></span><span class="mq-item">Questões Internacionais</span><span class="mq-dia"></span><span class="mq-item">Previdenciário</span><span class="mq-dia"></span><span class="mq-item">Direito Civil e Relações Privadas</span><span class="mq-dia"></span><span class="mq-item">Imobiliário</span><span class="mq-dia"></span><span class="mq-item">Direito Penal</span><span class="mq-dia"></span><span class="mq-item">Arbitragem</span><span class="mq-dia"></span></div>
   </div>
 </div>
 
@@ -550,6 +596,123 @@ html.fx-all [data-fx]{opacity:1!important;transform:none!important}
     window.addEventListener("resize", upd);
     upd();
   }
+})();
+</script>
+<script>
+/* ---------- pacote de impacto: gatilhos (04/12/2026) ---------- */
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  root.classList.add("fx2");
+
+  /* progresso de leitura */
+  try {
+    var pb = document.createElement("div"); pb.id = "rdprog"; document.body.appendChild(pb);
+    var pTick = false;
+    function updProg(){
+      pTick = false;
+      var h = document.documentElement;
+      var max = h.scrollHeight - window.innerHeight;
+      pb.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+    }
+    window.addEventListener("scroll", function(){ if (!pTick) { pTick = true; requestAnimationFrame(updProg); } }, {passive:true});
+    updProg();
+  } catch(e){}
+
+  /* feixe de luz do hero (uma vez, ao fim da abertura) */
+  try {
+    var hero = document.querySelector(".hero");
+    function sweepGo(){ if (hero) hero.classList.add("sweep-go"); }
+    if (!reduced) {
+      if (!document.getElementById("opening")) { sweepGo(); }
+      else {
+        var iv = setInterval(function(){
+          var op = document.getElementById("opening");
+          if (!op || op.classList.contains("done")) { sweepGo(); clearInterval(iv); }
+        }, 250);
+        setTimeout(function(){ sweepGo(); clearInterval(iv); }, 3600);
+      }
+    }
+  } catch(e){}
+
+  /* títulos: revelação por palavras com máscara */
+  var splitEls = [];
+  try {
+    document.querySelectorAll(".sec-head h2, .about-txt h2, .intl h2, .contact-in h2").forEach(function(h){
+      var idx = 0;
+      Array.prototype.slice.call(h.childNodes).forEach(function(n){
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+            var w = document.createElement("span"); w.className = "wm";
+            var inner = document.createElement("span"); inner.className = "ww";
+            inner.style.setProperty("--i", idx++); inner.textContent = part;
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          h.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== "BR") {
+          var w2 = document.createElement("span"); w2.className = "wm";
+          var inner2 = document.createElement("span"); inner2.className = "ww";
+          inner2.style.setProperty("--i", idx++);
+          inner2.appendChild(n.cloneNode(true)); w2.appendChild(inner2);
+          h.replaceChild(w2, n);
+        }
+      });
+      h.setAttribute("data-split", "1");
+      splitEls.push(h);
+    });
+  } catch(e){}
+
+  /* cortina (clip-path) na foto do escritório */
+  var wipeEls = [];
+  try {
+    var fr = document.querySelector(".about-photo .frame");
+    if (fr) { fr.setAttribute("data-wipe", "1"); wipeEls.push(fr); }
+  } catch(e){}
+
+  /* gatilhos endurecidos: observer threshold 0 + varreduras + rede final */
+  var targets = splitEls.concat(wipeEls);
+  function fire(el){
+    if (el.hasAttribute("data-split")) el.classList.add("split-in");
+    if (el.hasAttribute("data-wipe")) el.classList.add("wipe-in");
+  }
+  function inView(el){ var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+  function sweep2(){ targets.forEach(function(el){ if (inView(el)) fire(el); }); }
+  if ("IntersectionObserver" in window && !reduced) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting) { fire(en.target); io2.unobserve(en.target); } });
+    }, {threshold: 0});
+    targets.forEach(function(el){ io2.observe(el); });
+  }
+  if (reduced) { targets.forEach(fire); root.classList.add("fx2-all"); }
+  sweep2();
+  window.addEventListener("load", sweep2);
+  setTimeout(sweep2, 1800);
+  setTimeout(sweep2, 4000);
+  setTimeout(function(){ root.classList.add("fx2-all"); targets.forEach(fire); }, 7000);
+
+  /* tilt 3D sutil + brilho que segue o mouse nos cards */
+  try {
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    document.querySelectorAll(".intl-card, .member, .office, .step").forEach(function(card){
+      card.classList.add("tilt");
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--mx", (x * 100) + "%");
+        card.style.setProperty("--my", (y * 100) + "%");
+        if (fine && !reduced && card.classList.contains("fx-in")) {
+          card.classList.add("tilt-on");
+          card.style.transform = "perspective(800px) rotateX(" + ((0.5 - y) * 6).toFixed(2) + "deg) rotateY(" + ((x - 0.5) * 8).toFixed(2) + "deg)";
+        }
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+  } catch(e){}
 })();
 </script>
 </body>
